@@ -1,32 +1,36 @@
 package base;
 
 import io.appium.java_client.android.AndroidDriver;
-import org.apache.log4j.BasicConfigurator;
-import org.openqa.selenium.remote.DesiredCapabilities;
-import org.testng.annotations.BeforeTest;
+import io.appium.java_client.android.options.UiAutomator2Options;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 
-import java.io.File;
 import java.net.MalformedURLException;
 import java.net.URL;
-
-import static org.openqa.selenium.remote.CapabilityType.PLATFORM_NAME;
+import java.nio.file.Path;
 
 public class BaseTest {
-    public AndroidDriver driver;
 
-    @BeforeTest
+    protected AndroidDriver driver;
+
+    @BeforeMethod
     public void setUp() throws MalformedURLException {
-        BasicConfigurator.configure();
-        File appDir = new File("/Users/dhirajsharma/Drive/Desk/Personal/Projects/Random/FirstAppiumDemo/apps/");
-        File app = new File(appDir, "test.apk");
+        UiAutomator2Options options = new UiAutomator2Options()
+                .setDeviceName(property("device.name", "Android"))
+                .setApp(Path.of(property("app.path", "apps/test.apk")).toAbsolutePath().toString());
+        driver = new AndroidDriver(new URL(property("appium.url", "http://127.0.0.1:4723")), options);
+    }
 
-        DesiredCapabilities capabilities = new DesiredCapabilities();
-        capabilities.setCapability("automationName", "UiAutomator2");
-        capabilities.setCapability("deviceName", "Android");
-        capabilities.setCapability(PLATFORM_NAME, "Android");
+    @AfterMethod(alwaysRun = true)
+    public void tearDown() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
 
-        capabilities.setCapability("app", app.getAbsolutePath());
-        driver = new AndroidDriver(new URL("http://127.0.0.1:4723/wd/hub"), capabilities);
+    private static String property(String name, String fallback) {
+        String value = System.getProperty(name);
+        return value == null || value.isBlank() ? fallback : value;
     }
 
 }
