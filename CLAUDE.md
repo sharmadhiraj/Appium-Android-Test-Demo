@@ -6,7 +6,7 @@ Java 21 Maven project with TestNG UI tests for an Android app (`apps/test.apk`) 
 
 - `./mvnw test-compile`: compile (what CI runs)
 - `./mvnw test`: run the suite, needs an Appium server on `127.0.0.1:4723` and a device or emulator
-- Properties: `-Dappium.url`, `-Dapp.path`, `-Ddevice.name`
+- Properties: `-Dappium.url`, `-Dapp.path`, `-Ddevice.name`, `-Dudid`
 
 ## Layout
 

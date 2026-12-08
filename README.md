@@ -5,6 +5,12 @@ start and that the currency exchange list appears once it disappears.
 
 ![Demo](demo.gif)
 
+## About Appium
+
+[Appium](https://appium.io) is an open source tool that drives a real app on a device or emulator the way a user
+would: tap, type, read the screen. Your test code (here Java with TestNG) sends commands to an Appium server, and the
+UiAutomator2 driver carries them out on Android. The app is not modified and no test code is added to it.
+
 ## Setup
 
 - Java 21
@@ -39,8 +45,9 @@ Run the tests:
 | `appium.url` | `http://127.0.0.1:4723` | Appium server URL |
 | `app.path` | `apps/test.apk` | APK under test, relative to the project or absolute |
 | `device.name` | `Android` | Device name capability |
+| `udid` | none | Device serial from `adb devices`, needed when more than one device is attached |
 
-Example: `./mvnw test -Dapp.path=/path/to/app.apk -Ddevice.name=Pixel_8`
+Example: `./mvnw test -Dapp.path=/path/to/app.apk -Dudid=emulator-5554`
 
 ## Layout
 
@@ -48,12 +55,6 @@ Example: `./mvnw test -Dapp.path=/path/to/app.apk -Ddevice.name=Pixel_8`
 - `src/test/java/screens/HomeScreen.java`: locators and waits of the home screen
 - `src/test/java/scenarios/HomeScreenTest.java`: the two tests
 - `testng.xml`: the suite
-
-## Migrating from 1.x
-
-- Java 21 is required.
-- Appium 3 serves at `http://127.0.0.1:4723` with no `/wd/hub` base path. Pass `-Dappium.url=...` if you still use one.
-- The app path no longer needs editing in `BaseTest`.
 
 ## Feedback
 

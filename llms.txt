@@ -19,7 +19,7 @@
 - `src/test/java/screens/HomeScreen.java`: locators and waits for the progress bar and the currency list.
 - `src/test/java/scenarios/HomeScreenTest.java`: progress bar shows at start, currency list shows after it hides.
 - `apps/test.apk`: the app under test.
-- Properties: `-Dappium.url` (default `http://127.0.0.1:4723`), `-Dapp.path` (default `apps/test.apk`), `-Ddevice.name` (default `Android`).
+- Properties: `-Dappium.url` (default `http://127.0.0.1:4723`), `-Dapp.path` (default `apps/test.apk`), `-Ddevice.name` (default `Android`), `-Dudid` (device serial, optional).
 
 ## Links
 
