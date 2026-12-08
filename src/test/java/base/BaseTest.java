@@ -18,6 +18,10 @@ public class BaseTest {
         UiAutomator2Options options = new UiAutomator2Options()
                 .setDeviceName(property("device.name", "Android"))
                 .setApp(Path.of(property("app.path", "apps/test.apk")).toAbsolutePath().toString());
+        String udid = System.getProperty("udid");
+        if (udid != null && !udid.isBlank()) {
+            options.setUdid(udid);
+        }
         driver = new AndroidDriver(new URL(property("appium.url", "http://127.0.0.1:4723")), options);
     }
 
