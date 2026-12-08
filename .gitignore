@@ -3,7 +3,7 @@
 .project
 .settings/
 
-# Intellij
+# IntelliJ
 .idea
 *.iml
 *.iws
@@ -12,5 +12,8 @@
 .DS_Store
 
 # Maven
-log/
 target/
+log/
+
+# Local plan
+/plan.md

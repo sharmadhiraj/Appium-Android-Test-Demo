@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Appium Android Test Demo">
+    <test name="Home screen">
+        <classes>
+            <class name="scenarios.HomeScreenTest"/>
+        </classes>
+    </test>
+</suite>
