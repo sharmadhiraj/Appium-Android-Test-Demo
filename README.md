@@ -1,41 +1,60 @@
 # Appium Android Test Demo
 
-This repository contains a simple Appium demo for performing UI testing on an Android app.
+Minimal Appium, java-client and TestNG example that UI-tests an Android app. It checks that a progress bar shows at
+start and that the currency exchange list appears once it disappears.
 
-The demo includes tests to verify that a progress indicator is shown at the start of the application
-and that a currency
-exchange recycler view is displayed once the progress indicator disappears.
+![Demo](demo.gif)
 
-### Setup
+## Setup
 
-Before running the tests, make sure you have the following dependencies installed:
+- Java 21
+- Node.js 20 or above
+- Appium and the UiAutomator2 driver:
 
-- Node.js: Install Node.js (v20 or above) from [the official website](https://nodejs.org/).
-- Appium: Install Appium globally using npm with the following command:
-  `npm install --global appium`
-- UIAutomator2 Driver: Install the UIAutomator2 driver for Appium using the following
-  command: `appium driver install uiautomator2`
-- IDE: This demo was developed using IntelliJ IDEA, but you can use any IDE of your choice.
+```
+npm install --global appium
+appium driver install uiautomator2
+```
 
-### Running the Appium Server
+- An Android emulator or a connected device
 
-Before running the tests, start the Appium server with the following
-command:
-`appium server --address localhost --port 4723 --use-drivers uiautomator2 --base-path /wd/hub`
+## Run
 
-This command starts the Appium server with the UIAutomator2 driver enabled and listens on port 4723.
+Start the Appium server:
 
-### Running the Tests
+```
+appium server --address 127.0.0.1 --port 4723
+```
 
-To run the tests, simply execute the test class AppiumDemoTest using your IDE's test runner or your
-preferred test
-execution method.
+Run the tests:
 
-### Demo
+```
+./mvnw test
+```
 
-![Demo Gif](demo.gif)
+## Options
 
-### Feedback and Queries
+| Property | Default | Meaning |
+|---|---|---|
+| `appium.url` | `http://127.0.0.1:4723` | Appium server URL |
+| `app.path` | `apps/test.apk` | APK under test, relative to the project or absolute |
+| `device.name` | `Android` | Device name capability |
 
-Feedback and queries are welcome. Feel free to open an issue or reach out with any questions
-or suggestions.
+Example: `./mvnw test -Dapp.path=/path/to/app.apk -Ddevice.name=Pixel_8`
+
+## Layout
+
+- `src/test/java/base/BaseTest.java`: starts and quits the driver for each test
+- `src/test/java/screens/HomeScreen.java`: locators and waits of the home screen
+- `src/test/java/scenarios/HomeScreenTest.java`: the two tests
+- `testng.xml`: the suite
+
+## Migrating from 1.x
+
+- Java 21 is required.
+- Appium 3 serves at `http://127.0.0.1:4723` with no `/wd/hub` base path. Pass `-Dappium.url=...` if you still use one.
+- The app path no longer needs editing in `BaseTest`.
+
+## Feedback
+
+Open an issue for questions or suggestions.

@@ -1,0 +1,27 @@
+# Appium Android Test Demo
+
+> Minimal Appium, java-client and TestNG example that UI-tests an Android app (a currency list) with a real device or emulator, run with `./mvnw test`.
+
+## When to use
+
+- Use it when you want a small, current starting point for Appium Android tests in Java: driver setup, a screen object, two TestNG tests.
+- Not for iOS, cross-platform suites, parallel device farms or a full test framework.
+
+## Setup
+
+- Node.js 20+, `npm install --global appium`, `appium driver install uiautomator2`
+- Java 21, an Android emulator or device, then `appium server --address 127.0.0.1 --port 4723`
+- `./mvnw test`
+
+## Code
+
+- `src/test/java/base/BaseTest.java`: starts an `AndroidDriver` with `UiAutomator2Options` before each test and quits it after.
+- `src/test/java/screens/HomeScreen.java`: locators and waits for the progress bar and the currency list.
+- `src/test/java/scenarios/HomeScreenTest.java`: progress bar shows at start, currency list shows after it hides.
+- `apps/test.apk`: the app under test.
+- Properties: `-Dappium.url` (default `http://127.0.0.1:4723`), `-Dapp.path` (default `apps/test.apk`), `-Ddevice.name` (default `Android`).
+
+## Links
+
+- [README](https://github.com/sharmadhiraj/Appium-Android-Test-Demo/blob/master/README.md)
+- [CHANGELOG](https://github.com/sharmadhiraj/Appium-Android-Test-Demo/blob/master/CHANGELOG.md)
